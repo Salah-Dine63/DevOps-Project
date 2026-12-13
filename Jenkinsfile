@@ -41,6 +41,14 @@ pipeline {
                 '''
             }
         }
+        stage('Deploy') {
+            steps {
+                sh '''
+                docker rm -f mon_app || true
+                docker run -d --name mon_app --restart unless-stopped -p 5001:5000 mon_app:latest
+                '''
+            }
+        }
     }
     post {
         always { sh 'rm -rf venv' }
