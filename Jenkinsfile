@@ -35,7 +35,7 @@ pipeline {
                 sh '''
                 venv/bin/python src/app.py &
                 APP_PID=$!
-                trap "kill $APP_PID" EXIT
+                trap "kill $APP_PID 2>/dev/null || true" EXIT
                 sleep 5
                 docker run --rm --network host ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://localhost:5000 -I
                 '''
